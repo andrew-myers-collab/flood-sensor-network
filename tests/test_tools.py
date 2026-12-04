@@ -91,9 +91,21 @@ class TestIngestStorm(unittest.TestCase):
 
     def test_committed_sample_matches_simulator(self):
         for name in ("packets.log", "readings.csv", "sensors.json"):
-            with open(os.path.join(ROOT, "samples", name), newline="") as a, \
-                    open(os.path.join(self.dir, name), newline="") as b:
+            # Text mode uses universal newlines, so CRLF checkouts compare equal.
+            with open(os.path.join(ROOT, "samples", name), encoding="utf-8") as a, \
+                    open(os.path.join(self.dir, name), encoding="utf-8") as b:
                 self.assertEqual(a.read(), b.read(), name)
+
+    def test_crlf_log_gives_same_result(self):
+        with open(os.path.join(self.dir, "packets.log"), "rb") as f:
+            raw = f.read().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+        crlf = os.path.join(self.dir, "crlf.log")
+        with open(crlf, "wb") as f:
+            f.write(raw)
+        code, text = run_main(ingest, [crlf, "--sensors", self.args[2],
+                                       "--out", os.path.join(self.dir, "crlf.json"),
+                                       "--max-reject", "10"])
+        self.assertEqual(text.splitlines()[0], "packets=282 accepted=275 rejected=7 sensors=4")
 
     def test_bad_arguments_exit_2(self):
         self.assertEqual(run_main(ingest, ["nofile.log", "--sensors", "x.json", "--out", "o.json"])[0], 2)
