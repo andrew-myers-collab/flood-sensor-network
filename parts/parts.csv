@@ -1,0 +1,10 @@
+part_id,name,spec,qty,unit,safety_note
+P-001,Ultrasonic range module,Waterproof probe with 3.3 V to 5 V logic,1,each,Do not cut or splice the cable while it has power
+P-002,CircuitPython board,3.3 V logic with one analog input,1,each,Handle by the edges to avoid static damage
+P-003,Radio module,Example only; the firmware has a stub send function,1,each,Follow the local radio rules for power and band
+P-004,Lithium cell with protection circuit,3.7 V and 2000 mAh nominal,1,each,Fire risk if cut or shorted; never charge it without watching it
+P-005,Divider resistor,100 kilohm and 1 percent,2,each,Check the divider before you connect the battery
+P-006,Sealed enclosure,Outdoor type with a lid gasket,1,each,Keep it out of direct sun when you open it
+P-007,Cable gland,Fits the probe cable,2,each,Tighten by hand to avoid cable damage
+P-008,Bracket and stainless fasteners,Fits the bridge rail or post you have permission to use,1,set,Wear gloves because the bracket edges are sharp
+P-009,Desiccant pack,Small silica gel pack,1,each,Do not eat it; keep it away from children
