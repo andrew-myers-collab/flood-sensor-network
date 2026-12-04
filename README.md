@@ -4,6 +4,8 @@ Demonstration with synthetic data. Not an official warning. Never drive through 
 
 # flood-sensor-network
 
+[![ci](https://github.com/andrew-myers-collab/flood-sensor-network/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-myers-collab/flood-sensor-network/actions/workflows/ci.yml)
+
 Low-water crossings flood quickly and people drive into them. This repository holds firmware for a low-cost ultrasonic water-level sensor, a tested Python core that turns raw readings into depth, trend, and status, and a static map page fed by synthetic data. Nobody has bench tested or field tested it. It makes no claim of accuracy or safety.
 
 ## Quick start
